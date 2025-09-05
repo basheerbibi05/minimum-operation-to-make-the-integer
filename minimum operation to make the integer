@@ -1,0 +1,9 @@
+class Solution:
+    def makeTheIntegerZero(self, num1, num2):
+        for i in range(1, 61):  # try possible steps
+            x = num1 - i * num2  # remaining value
+            if x < 0:
+                return -1
+            if bin(x).count("1") <= i and i <= x:
+                return i
+        return -1
